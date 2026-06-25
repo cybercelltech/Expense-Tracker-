@@ -1,0 +1,30 @@
+def add_expense():
+    try:
+        category = input("Category: ")
+        amount = float(input("Amount: "))
+
+        with open("expenses.txt", "a") as file:
+            file.write(f"{category},{amount}\n")
+
+        print("Expense added!")
+    except ValueError:
+        print("Invalid amount!")
+
+def summary():
+    totals = {}
+
+    try:
+        with open("expenses.txt", "r") as file:
+            for line in file:
+                category, amount = line.strip().split(",")
+                totals[category] = totals.get(category, 0) + float(amount)
+
+        print("\nExpense Summary:")
+        for category, total in totals.items():
+            print(category, ":", total)
+
+    except FileNotFoundError:
+        print("No expense file found!")
+
+add_expense()
+summary()
